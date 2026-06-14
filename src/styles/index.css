@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;      /* #F8FAFC */
+    --foreground: 222 47% 11%;      /* #0F172A */
+    
+    --card: 0 0% 100%;              /* #FFFFFF */
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    --primary: 217 90% 43%;         /* #0B57D0 - Cambridge Royal Blue */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 212 72% 59%;       /* #4A90E2 - Soft Slate Blue */
+    --secondary-foreground: 222 47% 11%;
+    
+    --accent: 199 94% 60%;          /* #38BDF8 - Sky Blue Accent */
+    --accent-foreground: 222 47% 11%;
+
+    --success: 142 71% 45%;         /* #22C55E */
+    --success-foreground: 355 100% 100%;
+
+    --warning: 38 92% 50%;          /* #F59E0B */
+    --warning-foreground: 222 47% 11%;
+
+    --error: 0 84% 60%;             /* #EF4444 */
+    --error-foreground: 355 100% 100%;
+    
+    --muted: 215 16% 47%;           /* Slate Muted */
+    --muted-foreground: 215 16% 47%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217 90% 43%;
+    
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Kept for potential future dark mode toggles, currently inherits clean white theme */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 15%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 15%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 212 72% 59%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 90% 43%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 199 94% 60%;
+    --accent-foreground: 222 47% 11%;
+    --muted: 215 16% 47%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --border: 217 47% 20%;
+    --input: 217 47% 20%;
+    --ring: 212 72% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Premium Layout Utilities */
+.glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.cambridge-shadow {
+  box-shadow: 0 4px 20px -2px rgba(11, 87, 208, 0.04), 0 2px 8px -1px rgba(11, 87, 208, 0.02);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300;
+}
